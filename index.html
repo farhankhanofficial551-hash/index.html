@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Bisma 🎉</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:Arial;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* heading */
+h1{
+  font-size:50px;
+  margin-top:30px;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* card */
+.card{
+  background:rgba(0,0,0,0.25);
+  width:85%;
+  margin:20px auto;
+  padding:20px;
+  border-radius:15px;
+}
+
+/* 🎁 BOX */
+.box{
+  width:200px;
+  height:200px;
+  margin:40px auto;
+  position:relative;
+  cursor:pointer;
+}
+
+.box-bottom{
+  width:200px;
+  height:120px;
+  background:#ff4d6d;
+  position:absolute;
+  bottom:0;
+  border-radius:10px;
+}
+
+.box-lid{
+  width:220px;
+  height:60px;
+  background:#ff1f4b;
+  position:absolute;
+  top:0;
+  left:-10px;
+  border-radius:10px;
+  transform-origin:bottom;
+  transition:1s;
+}
+
+.box.open .box-lid{
+  transform:rotateX(120deg) translateY(-30px);
+}
+
+/* message */
+.msg{
+  display:none;
+  font-size:20px;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.box.open + .msg{
+  display:block;
+  animation:fade 1s ease-in;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(0.8)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* 💌 LETTER */
+.letter{
+  background:rgba(255,255,255,0.15);
+  padding:20px;
+  width:85%;
+  margin:20px auto;
+  border-radius:15px;
+  text-align:left;
+  min-height:200px;
+  font-size:16px;
+  line-height:1.6;
+  white-space:pre-line;
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall 4s linear;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 SONG -->
+<audio id="song">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a9b6c2.mp3">
+</audio>
+
+<h1>🎉 Happy Birthday Bisma 🎉</h1>
+
+<div class="card">
+<p>Wishing you happiness ❤️</p>
+<p>May your life shine bright ✨</p>
+</div>
+
+<!-- 🎁 BOX -->
+<div class="box" onclick="openBox(this)">
+  <div class="box-lid"></div>
+  <div class="box-bottom"></div>
+</div>
+
+<div class="msg">
+💖 Surprise Bisma! You are truly special 💖
+</div>
+
+<!-- 💌 LETTER -->
+<div class="letter" id="typeText"></div>
+
+<script>
+
+/* 🎁 OPEN BOX */
+function openBox(box){
+  box.classList.add("open");
+
+  // 🎵 play song
+  document.getElementById("song").play();
+
+  // 🎊 confetti burst
+  for(let i=0;i<60;i++){
+    let c=document.createElement("div");
+    c.classList.add("confetti");
+
+    c.style.left=Math.random()*window.innerWidth+"px";
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`;
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),4000);
+  }
+
+  // 💌 start typing after box open
+  setTimeout(typeLetter, 800);
+}
+
+/* 💌 TYPING LETTER */
+const text = `💌 A Letter for Bisma
+
+1. You are truly special and beautiful.
+2. Your smile lights up everything.
+3. You are kind-hearted and amazing.
+4. I feel lucky to know you.
+5. You deserve all happiness in life.
+6. May your dreams always come true.
+7. Stay always as you are — perfect.
+8. You are stronger than you think.
+9. Life becomes better with you in it.
+10. Happy Birthday Bisma 🎉❤️`;
+
+let i = 0;
+
+function typeLetter(){
+  if(i < text.length){
+    document.getElementById("typeText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeLetter, 25);
+  }
+}
+
+</script>
+
+</body>
+</html>
